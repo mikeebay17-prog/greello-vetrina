@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greello | Smartphone Ricondizionati e Riparazioni Green</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- STILI GENERALI E VARIABILI --- */
+        :root {
+            --primary-green: #2E8B57; /* Verde Foresta Greello */
+            --accent-lime: #32CD32;   /* Verde Lime per dettagli */
+            --dark-text: #2c3e50;
+            --light-bg: #f9fdf9;      /* Sfondo leggermente verde/bianco */
+            --white: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .logo span { color: var(--accent-lime); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-green); }
+
+        .btn-header {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-header:hover { background-color: #246e45; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 80px;
+            padding: 100px 0;
+            background: linear-gradient(rgba(46, 139, 87, 0.9), rgba(46, 139, 87, 0.7)), url('https://images.unsplash.com/photo-1598327771804-a9c82df96b5c?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background-color: var(--accent-lime);
+            color: var(--dark-text);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-hero:hover { transform: scale(1.05); }
+
+        /* --- VALUE PROPOSITION --- */
+        .features {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        /* --- VETRINA CATALOGO --- */
+        .showcase {
+            background-color: white;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+        }
+
+        .section-title p { color: #666; }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+        }
+        .badge-a-plus { background-color: #27ae60; } /* Come Nuovo */
+        .badge-b { background-color: #f39c12; } /* Eco Saver */
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .product-info h3 { font-size: 1.2rem; margin-bottom: 5px; }
+        .product-price { color: var(--primary-green); font-size: 1.3rem; font-weight: 800; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 0.9rem; margin-left: 10px;}
+
+        .btn-whatsapp-card {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        /* --- RIPARAZIONI --- */
+        .repairs {
+            padding: 80px 0;
+            background-color: #eafaf1;
+        }
+
+        .repair-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .repair-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .repair-row:last-child { border-bottom: none; }
+        .repair-name { font-weight: 700; display: flex; align-items: center; gap: 10px;}
+        .repair-price { color: var(--primary-green); font-weight: 800; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-text);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: var(--accent-lime); margin-bottom: 20px; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { opacity: 0.7; transition: 0.3s; }
+        .footer-col ul li a:hover { opacity: 1; color: var(--accent-lime); }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            transition: transform 0.3s;
+        }
+        .floating-wa:hover { transform: scale(1.1); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Semplificazione per demo */
+            .logo { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> Greello<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#vetrina">Smartphone</a></li>
+                    <li><a href="#riparazioni">Riparazioni</a></li>
+                    <li><a href="#chi-siamo">Manifesto</a></li>
+                </ul>
+            </nav>
+            <a href="https://wa.me/391234567890" class="btn-header">
+                <i class="fab fa-whatsapp"></i> Contattaci
+            </a>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Non cambiare telefono,<br>cambia il mondo.</h1>
+            <p>Smartphone ricondizionati garantiti e riparazioni rapide. Risparmia fino al 40% e riduci i rifiuti elettronici con Greello.</p>
+            <a href="#vetrina" class="btn-hero">Sfoglia il Catalogo</a>
+            <a href="#riparazioni" class="btn-hero" style="background:white; color:var(--primary-green)">Prenota Riparazione</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-seedling feature-icon"></i>
+                    <h3>100% Eco-Friendly</h3>
+                    <p>Ogni acquisto risparmia 50kg di CO2. Niente imballaggi inutili, solo qualità.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3>Garanzia 12 Mesi</h3>
+                    <p>Ogni dispositivo supera 40 test di controllo nel nostro laboratorio.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-bolt feature-icon"></i>
+                    <h3>Riparazioni in 1h</h3>
+                    <p>Non restare disconnesso. Ripariamo il tuo dispositivo mentre bevi un caffè.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vetrina" class="showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>I Nostri Ricondizionati</h2>
+                <p>Disponibili ora in negozio. Prenota su WhatsApp prima che finiscano.</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <span class="badge badge-a-plus">Grado A+ (Come Nuovo)</span>
+                    <img src="https://via.placeholder.com/300x300?text=iPhone+13" alt="iPhone 13" class="product-img">
+                    <div class="product-info">
+                        <h3>iPhone 13 - 128GB</h3>
+                        <p>Colore: Midnight | Batt: 98%</p>
+                        <br>
+                        <div>
+                            <span class="product-price">€429,00</span>
+                            <span class="old-price">€759,00</span>
+                        </div>
+                        <a href="https://wa.me/391234567890?text=Ciao%20Greello,%20sono%20interessato%20all'iPhone%2013%20Grado%20A+" class="btn-whatsapp-card">
+                            <i class="fab fa-whatsapp"></i> Bloccalo Ora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge badge-a-plus">Grado A (Ottimo)</span>
+                    <img src="https://via.placeholder.com/300x300?text=Samsung+S21" alt="Samsung S21" class="product-img">
+                    <div class="product-info">
+                        <h3>Samsung S21 5G</h3>
+                        <p>Colore: Phantom Grey</p>
+                        <br>
+                        <div>
+                            <span class="product-price">€299,00</span>
+                            <span class="old-price">€600,00</span>
+                        </div>
+                        <a href="https://wa.me/391234567890?text=Ciao%20Greello,%20info%20su%20Samsung%20S21" class="btn-whatsapp-card">
+                            <i class="fab fa-whatsapp"></i> Bloccalo Ora
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <span class="badge badge-b">Grado B (Eco-Saver)</span>
+                    <img src="https://via.placeholder.com/300x300?text=iPhone+11" alt="iPhone 11" class="product-img">
+                    <div class="product-info">
+                        <h3>iPhone 11 - 64GB</h3>
+                        <p>Segni leggeri | 100% Funzionante</p>
+                        <br>
+                        <div>
+                            <span class="product-price">€219,00</span>
+                            <span class="old-price">€400,00</span>
+                        </div>
+                        <a href="https://wa.me/391234567890?text=Ciao%20Greello,%20voglio%20vedere%20l'iPhone%2011%20Grado%20B" class="btn-whatsapp-card">
+                            <i class="fab fa-whatsapp"></i> Bloccalo Ora
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p>...e molti altri modelli in negozio!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="riparazioni" class="repairs">
+        <div class="container">
+            <div class="section-title">
+                <h2>L'Officina Verde</h2>
+                <p>Ridiamo vita al tuo dispositivo. Prezzi chiari, zero sorprese.</p>
+            </div>
+
+            <div class="repair-table">
+                <div class="repair-row">
+                    <div class="repair-name"><i class="fas fa-mobile-alt"></i> Sostituzione Display iPhone</div>
+                    <div class="repair-price">da €49</div>
+                </div>
+                <div class="repair-row">
+                    <div class="repair-name"><i class="fas fa-battery-full"></i> Cambio Batteria</div>
+                    <div class="repair-price">da €29</div>
+                </div>
+                <div class="repair-row">
+                    <div class="repair-name"><i class="fas fa-charging-station"></i> Connettore di Ricarica</div>
+                    <div class="repair-price">da €35</div>
+                </div>
+                <div class="repair-row">
+                    <div class="repair-name"><i class="fas fa-water"></i> Trattamento Ossidazione</div>
+                    <div class="repair-price">da €25</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://wa.me/391234567890?text=Ho%20bisogno%20di%20una%20riparazione" class="btn-header">Richiedi Preventivo Express</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="chi-siamo" style="padding: 80px 0; background: white;">
+        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; gap: 50px;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&q=80" alt="Laboratorio Greello" style="width: 100%; border-radius: 20px; box-shadow: var(--card-shadow);">
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h2 style="color: var(--primary-green); font-size: 2.5rem; margin-bottom: 20px;">Permuta il tuo usato</h2>
+                <p style="margin-bottom: 20px;">
+                    Hai un vecchio telefono nel cassetto? Da Greello vale soldi. Portalo in negozio per una valutazione gratuita in 5 minuti.
+                </p>
+                <ul style="margin-bottom: 30px;">
+                    <li>✅ Pagamento immediato o buono acquisto</li>
+                    <li>✅ Cancellazione sicura dei dati (GDPR)</li>
+                    <li>✅ Riciclo etico se non riparabile</li>
+                </ul>
+                <a href="#contatti" style="color: var(--primary-green); font-weight: 700; text-decoration: underline;">Scopri dove siamo &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contatti">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo" style="color: white; margin-bottom: 15px;">
+                        <i class="fas fa-leaf"></i> Greello<span>.</span>
+                    </div>
+                    <p>Tecnologia etica per un futuro sostenibile.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Vieni a trovarci</h4>
+                    <p>Via Roma 123<br>20100 Milano (MI)</p>
+                    <p style="margin-top: 10px;">Lun - Sab: 09:30 - 19:30</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contatti</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> +39 340 000 0000</a></li>
+                        <li><a href="#"><i class="far fa-envelope"></i> info@greello.com</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> @greello_official</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Greello. Tutti i diritti riservati. P.IVA 12345678901
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/391234567890" class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
